@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تمارين الأعداد النسبية - تحقق ذاتي</title>
+<style>
+
+body{font-family:'DejaVu Sans','Noto Sans CJK SC',Tahoma,sans-serif;direction:rtl;color:#1d2433;margin:0}
+h1{font-size:22px;margin:0 0 4px;color:#1f3a68}
+.sub{color:#56607a;font-size:14px;margin-bottom:14px}
+.card{background:#fff;border-radius:12px;padding:14px 18px;margin:12px 0;border:1px solid #d9deea}
+.meta{color:#1f3a68;font-weight:700;font-size:13px}
+.prompt{font-size:17px;margin:8px 0 6px;line-height:1.9}
+
+.wrap{max-width:820px;margin:0 auto;padding:18px}
+header{background:linear-gradient(135deg,#1f3a68,#2f6fb0);color:#fff;padding:18px 20px;border-radius:14px}
+header h1{color:#fff}
+header .sub{color:#dfe9f7}
+.score{position:sticky;top:0;background:#fff;border:1px solid #d9deea;border-radius:12px;padding:10px 16px;margin:12px 0;font-weight:700;z-index:2}
+.bar{height:8px;background:#e6eaf2;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar div{height:100%;width:0;background:#0a7d33;transition:width .3s}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,select{font-size:18px;padding:8px 10px;border:1.5px solid #b8c0d2;border-radius:8px;width:230px;font-family:inherit}
+button{font-size:16px;padding:8px 18px;border:0;border-radius:8px;background:#1f3a68;color:#fff;cursor:pointer}
+button:hover{background:#2f5390}
+.fb{margin-top:10px;font-size:16px;min-height:0}
+.ok{color:#0a7d33;font-weight:700}
+.bad{color:#c0392b;font-weight:700}
+.card.good{border-right:6px solid #0a7d33}
+.card.wrong{border-right:6px solid #c0392b}
+.tip{background:#fff8e1;border:1px solid #f1dfa0;border-radius:10px;padding:10px 14px;font-size:14px;margin:12px 0;line-height:1.9}
+</style></head>
+<body><div class="wrap">
+<header>
+  <h1>تمارين الأعداد النسبية</h1>
+  <div class="sub">الفصل 1 — الجبر: الأعداد النسبية · الصف الثاني المتوسط · الجزء الأول</div>
+</header>
+<div class="tip">
+اكتب إجابتك ثم اضغط <b>تحقق</b>.<br>
+• الكسر: <span dir="ltr">5/8</span> ، والعدد الكسري: <span dir="ltr">1 1/3</span> ، والسالب: <span dir="ltr">-5/3</span><br>
+• الأسئلة التي تطلب "أبسط صورة" لازم تكتب الكسر مختصرًا.<br>
+• الأسس: اكتب مثل <span dir="ltr">3^4</span> أو <span dir="ltr">3⁴</span>.
+</div>
+<div class="score">الإجابات الصحيحة: <span id="cnt">0</span> من 21
+  <div class="bar"><div id="bar"></div></div></div>
+
+<section class="card" id="q1">
+  <div class="meta">سؤال 1 · ص 13 · مثال 1</div>
+  <div class="prompt">اكتب الكسر <b>5/8</b> على صورة كسر عشري.</div>
+  <div class="row"><input id="in1" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(1)">تحقق</button></div>
+  <div class="fb" id="fb1"></div>
+</section>
+
+<section class="card" id="q2">
+  <div class="meta">سؤال 2 · ص 15 · سؤال 1</div>
+  <div class="prompt">اكتب الكسر <b>4/5</b> على صورة كسر عشري.</div>
+  <div class="row"><input id="in2" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(2)">تحقق</button></div>
+  <div class="fb" id="fb2"></div>
+</section>
+
+<section class="card" id="q3">
+  <div class="meta">سؤال 3 · ص 18 · مثال 1</div>
+  <div class="prompt">ضع الإشارة المناسبة (&lt; أو &gt; أو =) لتصبح الجملة صحيحة: <b>5/8 ◯ 3/4</b></div>
+  <div class="row"><select id="in3"><option value="">اختر</option><option value="&lt;">أصغر من (&lt;)</option><option value="&gt;">أكبر من (&gt;)</option><option value="=">يساوي (=)</option></select><button onclick="check(3)">تحقق</button></div>
+  <div class="fb" id="fb3"></div>
+</section>
+
+<section class="card" id="q4">
+  <div class="meta">سؤال 4 · ص 19 · مثال 2 (لا يوجد مثال 1 في هذه الصفحة)</div>
+  <div class="prompt">ضع الإشارة المناسبة لتصبح الجملة صحيحة: <b>8/9 ◯ 0.8</b></div>
+  <div class="row"><select id="in4"><option value="">اختر</option><option value="&lt;">أصغر من (&lt;)</option><option value="&gt;">أكبر من (&gt;)</option><option value="=">يساوي (=)</option></select><button onclick="check(4)">تحقق</button></div>
+  <div class="fb" id="fb4"></div>
+</section>
+
+<section class="card" id="q5">
+  <div class="meta">سؤال 5 · ص 24 · مثال 1</div>
+  <div class="prompt">أوجد ناتج <b>3/5 × 4/9</b> في أبسط صورة.</div>
+  <div class="row"><input id="in5" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(5)">تحقق</button></div>
+  <div class="fb" id="fb5"></div>
+</section>
+
+<section class="card" id="q6">
+  <div class="meta">سؤال 6 · ص 24 · مثال 2</div>
+  <div class="prompt">أوجد ناتج <b>−3/8 × 5/6</b> في أبسط صورة.</div>
+  <div class="row"><input id="in6" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(6)">تحقق</button></div>
+  <div class="fb" id="fb6"></div>
+</section>
+
+<section class="card" id="q7">
+  <div class="meta">سؤال 7 · ص 24 · مثال 3</div>
+  <div class="prompt">أوجد ناتج <b>4 1/2 × 2 2/3</b> في أبسط صورة.</div>
+  <div class="row"><input id="in7" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(7)">تحقق</button></div>
+  <div class="fb" id="fb7"></div>
+</section>
+
+<section class="card" id="q8">
+  <div class="meta">سؤال 8 · ص 30 · مثال 2</div>
+  <div class="prompt">أوجد ناتج <b>−4/5 ÷ 6/7</b> في أبسط صورة.</div>
+  <div class="row"><input id="in8" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(8)">تحقق</button></div>
+  <div class="fb" id="fb8"></div>
+</section>
+
+<section class="card" id="q9">
+  <div class="meta">سؤال 9 · ص 30 · مثال 3</div>
+  <div class="prompt">أوجد ناتج <b>4 2/3 ÷ (−3 1/2)</b> في أبسط صورة.</div>
+  <div class="row"><input id="in9" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(9)">تحقق</button></div>
+  <div class="fb" id="fb9"></div>
+</section>
+
+<section class="card" id="q10">
+  <div class="meta">سؤال 10 · ص 36 · مثال 1</div>
+  <div class="prompt">أوجد ناتج <b>(−7/8) + 5/8</b> في أبسط صورة.</div>
+  <div class="row"><input id="in10" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(10)">تحقق</button></div>
+  <div class="fb" id="fb10"></div>
+</section>
+
+<section class="card" id="q11">
+  <div class="meta">سؤال 11 · ص 37 · مثال 2</div>
+  <div class="prompt">أوجد ناتج <b>−7/9 − 8/9</b> في أبسط صورة.</div>
+  <div class="row"><input id="in11" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(11)">تحقق</button></div>
+  <div class="fb" id="fb11"></div>
+</section>
+
+<section class="card" id="q12">
+  <div class="meta">سؤال 12 · ص 41 · مثال 1</div>
+  <div class="prompt">أوجد ناتج <b>(−2/3) + 1/4</b> في أبسط صورة.</div>
+  <div class="row"><input id="in12" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(12)">تحقق</button></div>
+  <div class="fb" id="fb12"></div>
+</section>
+
+<section class="card" id="q13">
+  <div class="meta">سؤال 13 · ص 41 · مثال 2</div>
+  <div class="prompt">أوجد ناتج <b>(−7/99) − (−8/63)</b> في أبسط صورة.</div>
+  <div class="row"><input id="in13" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(13)">تحقق</button></div>
+  <div class="fb" id="fb13"></div>
+</section>
+
+<section class="card" id="q14">
+  <div class="meta">سؤال 14 · ص 42 · مثال 3</div>
+  <div class="prompt">أوجد ناتج <b>−6 2/9 + 4 5/6</b> في أبسط صورة.</div>
+  <div class="row"><input id="in14" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(14)">تحقق</button></div>
+  <div class="fb" id="fb14"></div>
+</section>
+
+<section class="card" id="q15">
+  <div class="meta">سؤال 15 · ص 48 · مثال 1</div>
+  <div class="prompt">اكتب العبارة باستعمال الأس: <b>3 × 3 × 3 × 3 × (1/2) × (1/2) × (1/2)</b></div>
+  <div class="row"><input id="in15" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(15)">تحقق</button></div>
+  <div class="fb" id="fb15"></div>
+</section>
+
+<section class="card" id="q16">
+  <div class="meta">سؤال 16 · ص 48 · مثال 2</div>
+  <div class="prompt">اكتب العبارة باستعمال الأس: <b>أ × ب × ب × أ × ب</b></div>
+  <div class="row"><input id="in16" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(16)">تحقق</button></div>
+  <div class="fb" id="fb16"></div>
+</section>
+
+<section class="card" id="q17">
+  <div class="meta">سؤال 17 · ص 49 · مثال 3</div>
+  <div class="prompt">أوجد قيمة <b>(2/3)<sup>4</sup></b>.</div>
+  <div class="row"><input id="in17" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(17)">تحقق</button></div>
+  <div class="fb" id="fb17"></div>
+</section>
+
+<section class="card" id="q18">
+  <div class="meta">سؤال 18 · ص 49 · مثال 4</div>
+  <div class="prompt">أوجد قيمة <b>4<sup>−3</sup></b>.</div>
+  <div class="row"><input id="in18" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(18)">تحقق</button></div>
+  <div class="fb" id="fb18"></div>
+</section>
+
+<section class="card" id="q19">
+  <div class="meta">سؤال 19 · ص 49 · مثال 5</div>
+  <div class="prompt">إذا كان <b>س = 3</b> و <b>ل = 5</b>، فأوجد ناتج <b>س² × ل⁴</b>.</div>
+  <div class="row"><input id="in19" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(19)">تحقق</button></div>
+  <div class="fb" id="fb19"></div>
+</section>
+
+<section class="card" id="q20">
+  <div class="meta">سؤال 20 · ص 53 · مثال 1</div>
+  <div class="prompt">اكتب العدد <b>34,5 × 10<sup>4</sup></b> بالصيغة القياسية.</div>
+  <div class="row"><input id="in20" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(20)">تحقق</button></div>
+  <div class="fb" id="fb20"></div>
+</section>
+
+<section class="card" id="q21">
+  <div class="meta">سؤال 21 · ص 53 · مثال 2</div>
+  <div class="prompt">اكتب العدد <b>27,3 × 10<sup>−3</sup></b> بالصيغة القياسية.</div>
+  <div class="row"><input id="in21" type="text" dir="ltr" placeholder="اكتب إجابتك" autocomplete="off"><button onclick="check(21)">تحقق</button></div>
+  <div class="fb" id="fb21"></div>
+</section>
+</div>
+<script>
+const ITEMS = [{"id": 1, "type": "num", "simplest": false, "expected": 0.625, "accepted": []}, {"id": 2, "type": "num", "simplest": false, "expected": 0.8, "accepted": []}, {"id": 3, "type": "sym", "simplest": false, "expected": "<", "accepted": []}, {"id": 4, "type": "sym", "simplest": false, "expected": ">", "accepted": []}, {"id": 5, "type": "num", "simplest": true, "expected": 0.26666666666666666, "accepted": []}, {"id": 6, "type": "num", "simplest": true, "expected": -0.3125, "accepted": []}, {"id": 7, "type": "num", "simplest": false, "expected": 12, "accepted": []}, {"id": 8, "type": "num", "simplest": true, "expected": -0.9333333333333333, "accepted": []}, {"id": 9, "type": "num", "simplest": true, "expected": -1.3333333333333333, "accepted": []}, {"id": 10, "type": "num", "simplest": true, "expected": -0.25, "accepted": []}, {"id": 11, "type": "num", "simplest": true, "expected": -1.6666666666666667, "accepted": []}, {"id": 12, "type": "num", "simplest": true, "expected": -0.4166666666666667, "accepted": []}, {"id": 13, "type": "num", "simplest": true, "expected": 0.05627705627705628, "accepted": []}, {"id": 14, "type": "num", "simplest": true, "expected": -1.3888888888888888, "accepted": []}, {"id": 15, "type": "expr", "simplest": false, "expected": null, "accepted": ["3^4 × (1/2)^3"]}, {"id": 16, "type": "expr", "simplest": false, "expected": null, "accepted": ["أ² × ب³", "أ^2 × ب^3"]}, {"id": 17, "type": "num", "simplest": true, "expected": 0.19753086419753085, "accepted": []}, {"id": 18, "type": "num", "simplest": true, "expected": 0.015625, "accepted": []}, {"id": 19, "type": "num", "simplest": false, "expected": 5625, "accepted": []}, {"id": 20, "type": "num", "simplest": false, "expected": 345000, "accepted": []}, {"id": 21, "type": "num", "simplest": false, "expected": 0.0273, "accepted": []}];
+const SUP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+function toAscii(s){
+  s = s.replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0) - 0x0660));
+  s = s.replace(/[\u06F0-\u06F9]/g, c => String(c.charCodeAt(0) - 0x06F0));
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g, m => '^' + [...m].map(c => SUP[c]).join(''));
+  s = s.replace(/[−–—‒]/g, '-').replace(/½/g, '1/2').replace(/¼/g, '1/4').replace(/¾/g, '3/4').replace(/٫/g, '.');
+  return s.trim();
+}
+function gcd(a, b){ a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; }
+function parseNum(raw){
+  let s = toAscii(raw).replace(/[()]/g, '').replace(/\s+/g, ' ').trim();
+  if (/^[+-]?\d{1,3}(,\d{3})+$/.test(s)) s = s.replace(/,/g, '');
+  s = s.replace(/,/g, '.');
+  let m;
+  if ((m = s.match(/^([+-]?)(\d+) (\d+)\/(\d+)$/))) {
+    const sg = m[1] === '-' ? -1 : 1, ip = +m[2], fn = +m[3], d = +m[4];
+    if (!d) return null;
+    return { v: sg * (ip + fn / d), frac: true, reduced: fn < d && gcd(fn, d) === 1 };
+  }
+  if ((m = s.match(/^([+-]?)(\d+)\/(\d+)$/))) {
+    const sg = m[1] === '-' ? -1 : 1, n = +m[2], d = +m[3];
+    if (!d) return null;
+    return { v: sg * n / d, frac: true, reduced: gcd(n, d) === 1 };
+  }
+  if ((m = s.match(/^([+-]?)(\d*\.?\d+)$/))) {
+    return { v: (m[1] === '-' ? -1 : 1) * parseFloat(m[2]), frac: false, reduced: true };
+  }
+  if ((m = s.match(/^([+-]?\d*\.?\d+)\s*[x*×]\s*10\^?([+-]?\d+)$/i))) {
+    return { v: parseFloat(m[1]) * Math.pow(10, +m[2]), frac: false, reduced: true };
+  }
+  return null;
+}
+function normExpr(s){ return toAscii(s).toLowerCase().replace(/[\s×*·()\[\]]/g, ''); }
+const done = new Set();
+function setFb(id, ok, msg){
+  const card = document.getElementById('q' + id);
+  const fb = document.getElementById('fb' + id);
+  card.classList.remove('good', 'wrong');
+  card.classList.add(ok ? 'good' : 'wrong');
+  fb.innerHTML = ok ? '<span class="ok">✔ إجابة صحيحة</span>' : '<span class="bad">✘ ' + msg + '</span>';
+  if (ok) done.add(id); else done.delete(id);
+  const n = done.size;
+  document.getElementById('cnt').textContent = n;
+  document.getElementById('bar').style.width = (n / ITEMS.length * 100) + '%';
+}
+function check(id){
+  const it = ITEMS.find(x => x.id === id);
+  const el = document.getElementById('in' + id);
+  const raw = el.value;
+  if (it.type === 'sym') {
+    if (!raw) return setFb(id, false, 'اختر الإشارة أولًا');
+    return setFb(id, raw === it.expected, 'الإشارة غير صحيحة، فكّر في قيمة كل كسر ثم قارن');
+  }
+  if (!raw.trim()) return setFb(id, false, 'اكتب إجابتك أولًا');
+  if (it.type === 'expr') {
+    const ok = it.accepted.some(a => normExpr(a) === normExpr(raw));
+    return setFb(id, ok, 'الصيغة غير صحيحة، تأكد من استعمال الأس لكل عامل متكرر');
+  }
+  const p = parseNum(raw);
+  if (!p) return setFb(id, false, 'اكتب الإجابة بصيغة مثل 5/8 أو 0.625 أو 1 1/3');
+  const ok = Math.abs(p.v - it.expected) < 1e-9 * Math.max(1, Math.abs(it.expected));
+  if (!ok) return setFb(id, false, 'إجابة غير صحيحة، راجع خطوات الحل وحاول مرة أخرى');
+  if (it.simplest && p.frac && !p.reduced) return setFb(id, false, 'قيمتك صحيحة لكن اكتب الكسر في أبسط صورة');
+  setFb(id, true);
+}
+document.querySelectorAll('input').forEach(inp => inp.addEventListener('keydown', e => {
+  if (e.key === 'Enter') check(+inp.id.replace('in', ''));
+}));
+</script>
+</body></html>
